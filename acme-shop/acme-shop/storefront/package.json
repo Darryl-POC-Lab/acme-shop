@@ -1,0 +1,13 @@
+{
+  "name": "acme-storefront",
+  "version": "1.0.0",
+  "description": "Acme Shop storefront (demo; deliberately old dependencies)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "4.17.1",
+    "lodash": "4.17.15"
+  }
+}

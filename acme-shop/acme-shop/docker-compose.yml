@@ -1,0 +1,31 @@
+# Acme Shop: a small three-service demo app (Java, Node, Python).
+# Ports are bound to 127.0.0.1 on purpose: this app has deliberately old libraries
+# and must never be reachable from a real network.
+services:
+  orders-api:
+    build: ./orders-api
+    image: acme-shop/orders-api:1.0.0
+    ports:
+      - "127.0.0.1:8081:8081"
+
+  recommendations:
+    build: ./recommendations
+    image: acme-shop/recommendations:1.0.0
+    environment:
+      ORDERS_URL: http://orders-api:8081
+    depends_on:
+      - orders-api
+    ports:
+      - "127.0.0.1:8082:8082"
+
+  storefront:
+    build: ./storefront
+    image: acme-shop/storefront:1.0.0
+    environment:
+      ORDERS_URL: http://orders-api:8081
+      RECS_URL: http://recommendations:8082
+    depends_on:
+      - orders-api
+      - recommendations
+    ports:
+      - "127.0.0.1:8080:8080"
